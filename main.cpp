@@ -48,7 +48,8 @@ class account
  Income Incomes[100];
  int incomeCount=0;
  void addIncome(){
-    if(incomeCount>=100){
+    if(incomeCount>=100)
+    {
         cout<<"Income storage is full";
         return;
     };
@@ -58,7 +59,6 @@ class account
         if(Incomes[i].incomeid==Incomes[incomeCount].incomeid){
             cout<<"Duplicate Income";
             return;
-        
         }
     }
     cin.ignore();
@@ -341,7 +341,42 @@ void addSavingsGoal()
     goalCount++;
     cout << "Savings Goal Created Successfully!" << endl;
 }
-int main(){
+void analysisAndReport(){
+    int choice8;
+    do{
+        cout<<"=========ANALYIS AND REPORT SUMMARY========="<<endl;
+        cout<<"1.Income and Expense Summary"<<endl;
+        cout<<"2.Category-wise spending"<<endl;
+        cout<<"3.Account balance"<<endl;
+        cout<<"4.Budget variance"<<endl;
+        cout<<"5.Saving Progress"<<endl;
+        cout<<"6.highest spending category"<<endl;
+        cout<<"7.Back to main menu"<<endl;
+        cout<<"Enter your choice: "<<endl;
+        cin>>choice8;
+        switch(choice8){
+            case 1:
+            double totalIncome=0;
+            double totalExpense=0;
+            for(int i=1;i< incomeCount;i++){
+                totalIncome+=Incomes[i].amount;
+            }
+            for(int i=1;i< expenseCount;i++){
+                totalExpense+=Expenses[i].amount;
+            }
+            cout<<"Total Income: "<<totalIncome<<endl;
+            cout<<"Total Expense: "<<totalExpense<<endl;
+            cout<<"Balance: "<<totalIncome-totalExpense<<endl;
+            break;
+            case 2:
+            cout<<
+        }
+     
+
+    }
+}
+int main()
+{
     int choice;
     int choice2;
     do{
@@ -388,11 +423,60 @@ int main(){
             expenseManagement();
             break;
             case 4:
-            cout<<"Budget planning"<<endl;
+    {
+    int budgetChoice;
+    do
+    {
+        cout << "========== BUDGET PLANNING ==========" << endl;
+        cout << "1. Create Budget" << endl;
+        cout << "2. Add Budget Expense" << endl;
+        cout << "3. Display Budgets" << endl;
+        cout << "4. Back to Main Menu" << endl;
+
+        cout << "Enter Choice: ";
+        cin >> budgetChoice;
+        switch(budgetChoice)
+        {
+            case 1:
+                createBudget();
+                break;
+            case 2:
+                addBudgetExpense();
+                break;
+            case 3:
+                displayBudgets();
+                break;
+            case 4:
+                cout << "Returning to Main Menu..." << endl;
+                break;
+            default:
+                cout<<"Invalid Choice!"<<endl;
+        }
+    }while(budgetChoice !=4);
+    break;
+}
             break;
             case 5:
-            addSavingsGoals();
-           break;
+            int savingsChoice;
+            do{
+             cout<<"=========SAVINGS GOAL TRACKING======="<<endl;
+             cout<<"1.add saving goal"<<endl;
+             cout<<"2.Back to main menu"<<endl;
+             cout<<"Enter your choice: "<<endl;
+             cin>>savingsChoice;
+             switch (savingsChoice){
+              case 1:
+              addSavingsGoal();
+              break;
+              case 2:
+              cout<<"Returning to main menu"<<endl;
+              break;
+              default:
+              cout<<"Invalid choice!"<<endl;
+             }
+            
+        }while(savingsChoice!=2);
+        break;
            case 6:
            cout<<"Analysis and reports"<<endl;
            break;
