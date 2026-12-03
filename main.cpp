@@ -62,70 +62,103 @@ class account
         }
     }
     cin.ignore();
-    cout << "Enter Date (DD-MM-YYYY): ";
+    cout<< "Enter Date (DD-MM-YYYY): ";
     getline(cin, Incomes[incomeCount].date);
-    cout << "Enter Category: ";
+    cout<< "Enter Category: ";
     getline(cin, Incomes[incomeCount].category);
-    cout << "Enter Amount: ";
-    cin >> Incomes[incomeCount].amount;
-
+    cout<< "Enter Amount: ";
+    cin>>Incomes[incomeCount].amount;
     if (Incomes[incomeCount].amount <= 0)
     {
-        cout << "Invalid Amount!"<<endl;
+        cout<<"Invalid Amount!"<<endl;
         return;
     }
     cin.ignore();
-    cout << "Enter Description: ";
+    cout<<"Enter Description: ";
     getline(cin, Incomes[incomeCount].discription);
     incomeCount++;
-    cout << "Income Added Successfully!"<<endl;
+    cout<<"Income Added Successfully!"<<endl;
 }
 void displayIncome()
 {
-    cout << "--- INCOME DETAILS ---"<<endl;
+    cout << "----------- INCOME DETAILS ---"<<endl;
     if (incomeCount==0)
     {
-        cout << "No Income Records Found!"<<endl;
+        cout<<"No Income Records Found!"<<endl;
         return;
     }
     for (int i=0;i<incomeCount; i++)
     {
-        cout << "Income ID: " << Incomes[i].incomeid<<endl;
-        cout << "Date: " << Incomes[i].date<<endl;
-        cout << "Category: " << Incomes[i].category<<endl;
-        cout << "Amount: " << Incomes[i].amount<<endl;
-        cout << "Description: " << Incomes[i].discription<<endl;
-        cout << "--------------------------"<<endl;
+        cout<<"Income ID: "<< Incomes[i].incomeid<<endl;
+        cout<<"Date: " <<Incomes[i].date<<endl;
+        cout<< "Category: " <<Incomes[i].category<<endl;
+        cout << "Amount: " <<Incomes[i].amount<<endl;
+        cout<< "Description: "<< Incomes[i].discription<<endl;
+        cout<< "--------------------------"<<endl;
+    }
+}
+void searchIncome()
+{
+    int searchID;
+    bool found=false;
+    cout<<"Enter Income ID to Search: ";
+    cin>>searchID;
+    for(int i = 0; i<incomeCount; i++)
+    {
+        if(Incomes[i].incomeid==searchID)
+        {
+            cout<< "\nIncome Found!" << endl;
+            cout<< "Income ID: " << Incomes[i].incomeid << endl;
+            cout<<"Date: " <<Incomes[i].date<<endl;
+            cout << "Category: " << Incomes[i].category<<endl;
+            cout << "Amount: " << Incomes[i].amount<<endl;
+            cout<< "Description: " << Incomes[i].discription<<endl;
+            found=true;
+            break;
+        }
+    }
+    if(found == false)
+    {
+        cout<<"Income ID Not Found!"<<endl;
     }
 }
 void incomeManagement()
 {
-    int choice4;
+    int choice;
     do
     {
-        cout << "====== INCOME MANAGEMENT ====="<<endl;
-        cout << "1. Add Income"<<endl;
-        cout << "2. Display Income"<<endl;
-        cout << "3. Back to Main Menu"<<endl;
+        cout << "-------- Income Management --------" << endl;
+        cout << "1. Add Income" << endl;
+        cout << "2. Display Income" << endl;
+        cout << "3. Search Income" << endl;
+        cout << "4. Back to Main Menu" << endl;
 
-        cout << "Enter Choice: ";
-        cin >> choice4;
+        cout << "Enter your choice: ";
+        cin >> choice;
 
-        switch (choice4)
+        switch(choice)
         {
             case 1:
                 addIncome();
                 break;
+
             case 2:
                 displayIncome();
                 break;
+
             case 3:
-                cout << "Returning to Main Menu.."<<endl;
+                searchIncome();
                 break;
+
+            case 4:
+                cout << "Returning to Main Menu..." << endl;
+                break;
+
             default:
-                cout << "Invalid Choice!"<<endl;
+                cout << "Invalid Choice!" << endl;
         }
-    } while (choice4!= 3);
+
+    } while(choice != 4);
 }
 struct Expense
 {
@@ -241,9 +274,26 @@ void createBudget()
     cout << "Enter Category : "<<endl;
     cin >> b.category;                                                                                                                                                                                                                        cout << "Enter Budget Limit : "<<endl;
     cin >> b.budgetLimit;
- b.amountSpent = 0;
- budgets.push_back(b);
- cout << "Budget Created Successfully!"<<endl;
+
+if(b.budgetLimit <= 0)
+{
+    cout << "Invalid Budget Limit!" << endl;
+    return;
+}
+
+for(int i = 0; i < budgets.size(); i++)
+{
+    if(budgets[i].category == b.category)
+    {
+        cout << "Budget Category Already Exists!" << endl;
+        return;
+    }
+}
+
+b.amountSpent = 0;
+budgets.push_back(b);
+
+cout << "Budget Created Successfully!" << endl;
 }
 void addBudgetExpense()
 {
@@ -254,6 +304,11 @@ void addBudgetExpense()
     cin >> category;
  cout << "Enter Expense Amount : "<<endl;
     cin >> expense;
+    if(expense <= 0)
+{
+    cout << "Invalid Expense Amount!" << endl;
+    return;
+}
  for(int i = 0; i < budgets.size(); i++)
     {
         if(budgets[i].category == category)
@@ -283,19 +338,16 @@ void displayBudgets()
         cout << "Category : "<< budgets[i].category<<endl;
         cout << "Budget Limit : Rs." << budgets[i].budgetLimit<<endl;
        cout << "Amount Spent : Rs." << budgets[i].amountSpent<<endl;
-
         double remaining = budgets[i].budgetLimit -budgets[i].amountSpent;
-
         cout << "Remaining Budget : Rs." << remaining<<endl;
 
-        if(budgets[i].amountSpent>
-           budgets[i].budgetLimit)
+        if(budgets[i].amountSpent> budgets[i].budgetLimit)
         {
-            cout << " Budget Exceeded"<<endl;
+            cout<<"Budget Exceeded"<<endl;
         }
         else
         {
-            cout << "Within Budget"<<endl;
+            cout<<"Within Budget"<<endl;
         }
        cout << "----------------------------------------------------------";
     }
@@ -305,75 +357,284 @@ struct savingsGoal{
     string goalName;
     double targetAmount;
     double savedamount;
-
 };
 savingsGoal goals[100];
 int goalCount=0;
 void addSavingsGoal()
 {
-    if(goalCount >= 100)
+    if(goalCount>= 100)
     {
-        cout << "Goal storage is full!" << endl;
+        cout<<"Goal storage is full!" << endl;
         return;
     }
-    cout << "Enter Goal ID: ";
-    cin >> goals[goalCount].goalID;
-    for(int i = 0; i < goalCount; i++)
+    cout<<"Enter Goal ID: ";
+    cin>>goals[goalCount].goalID;
+    for(int i = 0;i<goalCount; i++)
     {
         if(goals[i].goalID==goals[goalCount].goalID)
         {
-            cout << "Duplicate Goal ID!" << endl;
+            cout<<"Duplicate Goal ID!" << endl;
             return;
         }
     }
-
     cin.ignore();
-    cout << "Enter Goal Name: ";
+    cout<<"Enter Goal Name: ";
     getline(cin, goals[goalCount].goalName);
-    cout << "Enter Target Amount: ";
-    cin >> goals[goalCount].targetAmount;
+    cout<<"Enter Target Amount: ";
+    cin>>goals[goalCount].targetAmount;
     if(goals[goalCount].targetAmount <= 0)
     {
-        cout << "Invalid Target Amount!" << endl;
+        cout<<"Invalid Target Amount!" << endl;
         return;
     }
     goals[goalCount].savedamount = 0;
     goalCount++;
-    cout << "Savings Goal Created Successfully!" << endl;
+    cout<<"Savings Goal Created Successfully!" << endl;
 }
-void analysisAndReport(){
-    int choice8;
-    do{
-        cout<<"=========ANALYIS AND REPORT SUMMARY========="<<endl;
-        cout<<"1.Income and Expense Summary"<<endl;
-        cout<<"2.Category-wise spending"<<endl;
-        cout<<"3.Account balance"<<endl;
-        cout<<"4.Budget variance"<<endl;
-        cout<<"5.Saving Progress"<<endl;
-        cout<<"6.highest spending category"<<endl;
-        cout<<"7.Back to main menu"<<endl;
-        cout<<"Enter your choice: "<<endl;
-        cin>>choice8;
-        switch(choice8){
-            case 1:
-            double totalIncome=0;
-            double totalExpense=0;
-            for(int i=1;i< incomeCount;i++){
-                totalIncome+=Incomes[i].amount;
+void addSavingsContribution()
+{
+    int id;
+    double contribution;
+    bool found=false;
+    cout<<"Enter Goal ID: ";
+    cin>>id;
+    for(int i =0;i<goalCount; i++)
+    {
+        if(goals[i].goalID == id)
+        {
+            cout<<"Enter Contribution Amount: ";
+            cin>>contribution;
+            if(contribution <= 0)
+            {
+                cout<<"Invalid Contribution!" << endl;
+                return;
             }
-            for(int i=1;i< expenseCount;i++){
-                totalExpense+=Expenses[i].amount;
-            }
-            cout<<"Total Income: "<<totalIncome<<endl;
-            cout<<"Total Expense: "<<totalExpense<<endl;
-            cout<<"Balance: "<<totalIncome-totalExpense<<endl;
+            goals[i].savedamount += contribution;
+            cout << "Contribution Added Successfully!" << endl;
+            found = true;
             break;
-            case 2:
-            cout<<
         }
-     
-
     }
+    if(!found)
+    {
+        cout << "Goal ID Not Found!" << endl;
+    }
+}
+void displaySavingsGoals()
+{
+    if(goalCount == 0)
+    {
+        cout << "No Savings Goals Found!" << endl;
+        return;
+    }
+
+    for(int i=0;i<goalCount; i++)
+    {
+        double remaining=goals[i].targetAmount-goals[i].savedamount;
+        double progress=(goals[i].savedamount/goals[i].targetAmount)*100;
+        cout<<"Goal ID: " <<goals[i].goalID << endl;
+        cout<<"Goal Name: " <<goals[i].goalName << endl;
+        cout<<"Target Amount: " <<goals[i].targetAmount << endl;
+        cout<<"Saved Amount: "<<goals[i].savedamount << endl;
+        cout<<"Remaining Amount: "<<remaining<<endl;
+        cout<<"Progress: "<< progress<<"%"<<endl;
+
+        if(goals[i].savedamount>=goals[i].targetAmount)
+        {
+            cout << "Goal Completed!" <<endl;
+        }
+    }
+}
+void analysisAndReport()
+{
+    int choice8;
+    do
+    {
+        cout << "\n====== ANALYSIS AND REPORT SUMMARY ======" << endl;
+        cout << "1. Income and Expense Summary" << endl;
+        cout << "2. Category-wise Spending" << endl;
+        cout << "3. Account Balance" << endl;
+        cout << "4. Budget Variance" << endl;
+        cout << "5. Savings Progress" << endl;
+        cout << "6. Highest Spending Category" << endl;
+        cout << "7. Back to Main Menu" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice8;
+
+        switch(choice8)
+        {
+            case 1:
+            {
+                double totalIncome = 0;
+                double totalExpense = 0;
+                for(int i=0;i<incomeCount;i++)
+                {
+                    totalIncome+=Incomes[i].amount;
+                }
+                for(int i=0;i<expenseCount;i++)
+                {
+                    totalExpense+=Expenses[i].amount;
+                }
+                cout<<"Total Income: Rs."<<totalExpense << endl;
+                cout<< "Balance: Rs."<<totalIncome - totalExpense << endl;
+                     
+
+                break;
+            }
+
+            // CASE 2: CATEGORY-WISE SPENDING
+            case 2:
+            {
+                if(expenseCount == 0)
+                {
+                    cout << "No Expense Records Found!" << endl;
+                    break;
+                }
+
+                cout << "\n===== CATEGORY-WISE SPENDING =====" << endl;
+
+                for(int i = 0; i < expenseCount; i++)
+                {
+                    bool alreadyCounted = false;
+
+                    for(int j = 0; j < i; j++)
+                    {
+                        if(Expenses[i].category ==Expenses[j].category)
+                        {
+                            alreadyCounted =true;
+                            break;
+                        }
+                    }
+                    if(!alreadyCounted)
+                    {
+                        double total = 0;
+                        for(int j=0;j<expenseCount; j++)
+                        {
+                            if(Expenses[i].category == Expenses[j].category)
+                            {
+                                total +=Expenses[j].amount;
+                            }
+                        }
+                     cout<<Expenses[i].category<< " : Rs."<<total<<endl;        
+                    }
+                }
+                break;
+            }
+            case 3:
+            {
+                if(accountCount == 0)
+                {
+                    cout<<"No Account Records Found!" << endl;
+                    break;
+                }
+                cout << "======== ACCOUNT BALANCE =====" << endl;
+
+                for(int i = 0; i < accountCount; i++)
+                {
+                    cout << "Account Name: "
+                         << accounts[i].accname << endl;
+
+                    cout<<"Opening Balance: Rs."<<accounts[i].openingbalance<<endl;
+                }
+                break;
+            }
+            case 4:
+            {
+                if(budgets.empty())
+                {
+                    cout<<"No Budget Records Found!" << endl;
+                    break;
+                }
+                cout << "=========== BUDGET VARIANCE =========="<<endl;
+                for(int i =0;i<budgets.size();i++)
+                {
+                    double variance =budgets[i].budgetLimit - budgets[i].amountSpent;
+                    cout<<"Category: "<<budgets[i].category<<endl;
+                    cout<<"Budget Limit: Rs." << budgets[i].budgetLimit << endl;
+                    cout<<"Amount Spent: Rs."<<budgets[i].amountSpent<<endl;
+                    cout<<"Budget Variance: Rs."<<variance<<endl;
+                    if(variance<0)
+                    {
+                        cout<<"Budget Exceeded!"<<endl;
+                    }
+                    else
+                    {
+                        cout<<"Within Budget"<<endl;
+                    }
+                    cout << "----------------------"<<endl;
+                }
+                break;
+            }
+            case 5:
+            {
+                if(goalCount==0)
+                {
+                    cout<<"No Savings Goals Found!"<<endl;
+                    break;
+                }
+                cout<<"===== SAVINGS PROGRESS ====="<<endl;
+                for(int i =0;i<goalCount;i++)
+                {
+                    double progress=(goals[i].savedamount/goals[i].targetAmount)*100;
+                    double remaining=goals[i].targetAmount-goals[i].savedamount;
+                    cout<<"Goal Name: "<<goals[i].goalName<<endl;
+                    cout<<"Target Amount: Rs."<<goals[i].targetAmount<<endl;
+                    cout<<"Saved Amount: Rs."<<goals[i].savedamount<<endl;                        
+                    cout<<"Remaining Amount: Rs."<<remaining<<endl;
+                    cout<<"Progress: "<<progress<<"%"<<endl;
+                    cout << "----------------------" << endl;
+                }
+                break;
+            }
+            case 6:
+            {
+                if(expenseCount==0)
+                {
+                    cout<<"No Expense Records Found!"<<endl;
+                    break;
+                }
+                double highestAmount=0;
+                string highestCategory= "";
+                for(int i=0;i<expenseCount;i++)
+                {
+                    bool alreadyCounted =false;
+                    for(int j=0;j <i;j++)
+                    {
+                        if(Expenses[i].category==Expenses[j].category)
+                        {
+                            alreadyCounted=true;
+                            break;
+                        }
+                    }
+                    if(!alreadyCounted)
+                    {
+                        double total = 0;
+                        for(int j =0;j<expenseCount;j++)
+                        {
+                            if(Expenses[i].category==Expenses[j].category)
+                            {
+                                total += Expenses[j].amount;
+                            }
+                        }
+
+                        if(total>highestAmount)
+                        {
+                            highestAmount= total;
+                            highestCategory = Expenses[i].category;
+                        }
+                    }
+                }
+                cout<<"Highest Spending Category: "<<highestCategory<<endl;
+                cout<<"Total Spending: Rs."<<highestAmount <<endl;
+                break;
+            }
+            case 7:
+                cout<<"Returning to Main Menu..."<<endl;
+                break;
+            default:
+                cout<<"Invalid Choice!"<<endl;
+        }
+    } while(choice8 != 7);
 }
 int main()
 {
@@ -423,18 +684,16 @@ int main()
             expenseManagement();
             break;
             case 4:
+           int budgetChoice;
+           do
     {
-    int budgetChoice;
-    do
-    {
-        cout << "========== BUDGET PLANNING ==========" << endl;
-        cout << "1. Create Budget" << endl;
-        cout << "2. Add Budget Expense" << endl;
-        cout << "3. Display Budgets" << endl;
-        cout << "4. Back to Main Menu" << endl;
-
-        cout << "Enter Choice: ";
-        cin >> budgetChoice;
+        cout<<"========== BUDGET PLANNING ==========" << endl;
+        cout<<"1. Create Budget" << endl;
+        cout<<"2. Add Budget Expense" << endl;
+        cout<<"3. Display Budgets" << endl;
+        cout<<"4. Back to Main Menu" << endl;
+        cout<<"Enter Choice: ";
+        cin>>budgetChoice;
         switch(budgetChoice)
         {
             case 1:
@@ -447,38 +706,48 @@ int main()
                 displayBudgets();
                 break;
             case 4:
-                cout << "Returning to Main Menu..." << endl;
+                cout<<"Returning to Main Menu..." <<endl;
                 break;
             default:
                 cout<<"Invalid Choice!"<<endl;
         }
     }while(budgetChoice !=4);
     break;
-}
-            break;
-            case 5:
-            int savingsChoice;
-            do{
-             cout<<"=========SAVINGS GOAL TRACKING======="<<endl;
-             cout<<"1.add saving goal"<<endl;
-             cout<<"2.Back to main menu"<<endl;
-             cout<<"Enter your choice: "<<endl;
-             cin>>savingsChoice;
-             switch (savingsChoice){
-              case 1:
-              addSavingsGoal();
-              break;
-              case 2:
-              cout<<"Returning to main menu"<<endl;
-              break;
-              default:
-              cout<<"Invalid choice!"<<endl;
-             }
-            
-        }while(savingsChoice!=2);
-        break;
+    case 5:
+    int savingsChoice;
+    do
+    {
+        cout<<"=========== SAVINGS GOAL TRACKING ====="<<endl;
+        cout<<"1. Add Savings Goal" <<endl;
+        cout<<"2. Add Savings Contribution"<<endl;
+        cout<<"3. Display Savings Goals"<<endl;
+        cout<<"4. Back to Main Menu"<<endl;
+        cout<<"Enter Choice: ";
+        cin>>savingsChoice;
+        switch(savingsChoice)
+        {
+            case 1:
+                addSavingsGoal();
+                break;
+            case 2:
+                addSavingsContribution();
+                break;
+            case 3:
+                displaySavingsGoals();
+                break;
+            case 4:
+                cout<<"Returning to Main Menu..."<<endl;
+                break;
+            default:
+                cout<<"Invalid Choice!"<<endl;
+        }
+
+    } while(savingsChoice != 4);
+
+    break;
+
            case 6:
-           cout<<"Analysis and reports"<<endl;
+            analysisAndReport();
            break;
            case 7:
            cout<<"Thank you!"<<endl;
@@ -487,8 +756,7 @@ int main()
            cout<<"Invalid Choice";
         }
 }while(choice !=7);
-
 return 0;
+
+
 }
-
-
